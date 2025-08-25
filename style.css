@@ -1,0 +1,190 @@
+/* ===== Base ===== */
+:root {
+  --papel: #fff8ec;
+  --ouro: #b38951;
+  --dourado: #d4a373;
+  --dourado-escuro: #c89b6f;
+  --envelope: #e8c39e;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: #fdf6f0;
+  font-family: 'Cormorant Garamond', serif;
+  display: grid;
+  place-items: center;
+}
+
+.site { width: 100%; }
+
+.container {
+  text-align: center;
+  padding: 16px;
+}
+
+/* ===== Envelope 3D ===== */
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  margin: 0 auto;
+  /* 3D ATIVO */
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  /* Para a carta poder sair pra fora */
+  overflow: visible;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: var(--envelope);
+  border: 2px solid var(--dourado-escuro);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  z-index: 1;
+}
+
+/* Abas (triângulos) */
+.flap {
+  position: absolute;
+  inset: 0;
+  background: var(--dourado);
+  transition: transform 0.9s ease;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+/* Topo */
+.flap.top {
+  clip-path: polygon(0 0, 100% 0, 50% 50%);
+  transform-origin: top center;
+  z-index: 3;
+}
+/* Base */
+.flap.bottom {
+  clip-path: polygon(0 100%, 100% 100%, 50% 50%);
+  transform-origin: bottom center;
+  z-index: 2;
+}
+/* Lado esquerdo */
+.flap.left {
+  clip-path: polygon(0 0, 50% 50%, 0 100%);
+  transform-origin: left center;
+  background: #d0a77d;
+  z-index: 2;
+}
+/* Lado direito */
+.flap.right {
+  clip-path: polygon(100% 0, 100% 100%, 50% 50%);
+  transform-origin: right center;
+  background: #d0a77d;
+  z-index: 2;
+}
+
+/* ===== Carta (conteúdo) ===== */
+.letter {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+
+  /* começa “dentro” do envelope, abaixo */
+  top: 100%;
+  height: auto;
+
+  background: var(--papel);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(0) scale(.98);
+  transition: top 1s ease, transform 1s ease, opacity 1s ease;
+  z-index: 4;
+}
+
+.titulo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 48px;
+  color: var(--ouro);
+  margin: 0 0 8px;
+}
+
+.contador {
+  font-size: 18px;
+  margin: 10px 0 16px;
+  color: #333;
+}
+
+.acoes { margin: 8px 0 12px; }
+
+.btn {
+  background: var(--dourado);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: filter .25s ease, transform .05s ease;
+  display: inline-block;
+  text-decoration: none;
+  margin: 6px;
+}
+.btn:hover { filter: brightness(.95); }
+.btn:active { transform: translateY(1px); }
+.btn-whatsapp { background: #25D366; }
+.btn-maps { background: #8b5e34; }
+
+/* Mapa */
+.mapa {
+  margin-top: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(0,0,0,0.1);
+}
+.mapa iframe {
+  width: 100%;
+  height: 240px;
+  border: 0;
+  display: block;
+}
+
+/* Frase de ajuda */
+.dica { color: #8b5e34; margin-top: 10px; }
+
+/* ===== Estado ABERTO (após clique) ===== */
+.envelope.open .flap.top    { transform: rotateX(-180deg); }
+.envelope.open .flap.bottom { transform: rotateX( 180deg); }
+.envelope.open .flap.left   { transform: rotateY(-180deg); }
+.envelope.open .flap.right  { transform: rotateY( 180deg); }
+
+.envelope.open .letter {
+  top: -20px;                 /* sobe pra fora do envelope */
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ===== Confete ===== */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 10px; height: 10px;
+  background: hsl(var(--hue, 200), 80%, 60%);
+  border-radius: 50%;
+  animation: fall linear forwards;
+  z-index: 9999;
+  pointer-events: none;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); }
+}
+
+/* Responsivo */
+@media (max-width: 420px) {
+  .envelope { transform: scale(.95); }
+  .titulo { font-size: 40px; }
+}
